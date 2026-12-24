@@ -5,7 +5,7 @@ A fast, modern digital companion and printable card studio for the classic **6×
 **[Live Demo](https://davidmetcalfe.github.io/rush-hour-studio/)**
 
 <kbd>
-  <img width="1286" height="788" alt="image" src="https://github.com/user-attachments/assets/c5226508-c95e-49ef-bcd1-e626bcc5ec82" />
+  <img width="1280" height="793" alt="image" src="https://github.com/user-attachments/assets/b8c2cd04-096f-4953-a29c-2871d9dfba25" />
 </kbd>
 
 ## Features
