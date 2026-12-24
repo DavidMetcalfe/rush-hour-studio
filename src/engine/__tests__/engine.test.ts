@@ -199,8 +199,8 @@ describe('generator', () => {
     expect(getActiveEdition()).toBe('modern');
     expect(VEHICLES.G.fullLabel).toBe('SILVER');
     expect(VEHICLES.G.shortLabel).toBe('SLV');
-    expect(VEHICLES.H.fullLabel).toBe('WHITE');
-    expect(VEHICLES.H.shortLabel).toBe('WHT');
+    expect(VEHICLES.H.fullLabel).toBe('BEIGE');
+    expect(VEHICLES.H.shortLabel).toBe('BGE');
 
     setActiveEdition('vintage');
     expect(getActiveEdition()).toBe('vintage');
@@ -211,7 +211,7 @@ describe('generator', () => {
 
     setActiveEdition('modern');
     expect(VEHICLES.G.fullLabel).toBe('SILVER');
-    expect(VEHICLES.H.fullLabel).toBe('WHITE');
+    expect(VEHICLES.H.fullLabel).toBe('BEIGE');
   });
 
   it('respects 0 trucks and disabled lost pieces', () => {

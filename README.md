@@ -12,7 +12,7 @@ A fast, modern digital companion and printable card studio for the classic **6×
 
 - **Reverse-BFS Puzzle Engine (in a Web Worker):** Generates guaranteed-solvable puzzles from **Beginner (4–9 moves)** all the way up to **Grandmaster (30+ moves)** using a 36-bit split bitboard solver, cluster maximization, and redundant-car pruning — zero UI lag.
 - **Built for the Physical Board:**
-  - Supports both **Modern (default, ThinkFun — Silver & White)** and **Vintage (Binary Arts — Black & Tan)** 16-piece color configurations, switchable anytime from **Box & Settings** or the header edition badge.
+  - Supports both **Modern (default, ThinkFun — Silver & Beige)** and **Vintage (Binary Arts — Black & Tan)** 16-piece color configurations, switchable anytime from **Box & Settings** or the header edition badge.
   - Orientation-aware color labels (full words like `YELLOW`, `ORANGE`, and `PURPLE` on horizontal vehicles, compact tags on vertical vehicles).
   - Setup coordinates (`A–F` / `1–6`) and a colored piece checklist for quick setup next to the board.
   - "Lost Piece" toggles and piece-count limits in Settings.

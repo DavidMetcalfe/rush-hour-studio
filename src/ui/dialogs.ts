@@ -96,7 +96,7 @@ export function createSettingsDialog(cb: SettingsDialogCallbacks): {
           <div class="theme-radios" style="grid-template-columns:repeat(2,1fr);">
             <label class="theme-radio-label">
               <input type="radio" name="edition-pref" value="modern" ${edition === 'modern' ? 'checked' : ''} />
-              Modern (Silver &amp; White)
+              Modern (Silver &amp; Beige)
             </label>
             <label class="theme-radio-label">
               <input type="radio" name="edition-pref" value="vintage" ${edition === 'vintage' ? 'checked' : ''} />
@@ -197,7 +197,7 @@ export function createSettingsDialog(cb: SettingsDialogCallbacks): {
         const nextEd = radio.value as VehicleEdition;
         cb.setEdition(nextEd);
         cb.onNotify(
-          `Switched to ${nextEd === 'modern' ? 'Modern (Silver & White)' : 'Vintage (Black & Tan)'} set`,
+          `Switched to ${nextEd === 'modern' ? 'Modern (Silver & Beige)' : 'Vintage (Black & Tan)'} set`,
         );
         renderContent();
       });

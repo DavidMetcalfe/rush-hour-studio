@@ -97,7 +97,7 @@ const syncEditionIndicator = () => {
   const isVintage = getActiveEdition() === 'vintage';
   editionLabel.textContent = isVintage ? 'Vintage Set' : 'Modern Set';
   editionDot1.style.background = isVintage ? '#262A34' : '#B0BECE';
-  editionDot2.style.background = isVintage ? '#D8C19E' : '#F4F3EE';
+  editionDot2.style.background = isVintage ? '#D8C19E' : '#E4DAC6';
   editionBtn.setAttribute(
     'aria-label',
     `Vehicle color set: ${isVintage ? 'Vintage' : 'Modern'}. Open Box and Settings to switch between Modern and Vintage.`,
