@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script>
+    <meta name="description" content="Fast 6×6 Rush Hour puzzle generator, interactive tabletop companion, puzzle maker, and printable card studio." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rush Hour Studio" />
+    <meta property="og:description" content="Generate solvable 6×6 Rush Hour puzzles, get progressive hints, build custom challenges, and print color or grayscale card decks." />
+    <title>Rush Hour Studio — Puzzle Generator &amp; Tabletop Companion</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E63946'/%3E%3Crect x='5' y='11' width='22' height='10' rx='3' fill='white'/%3E%3Crect x='18' y='13' width='6' height='6' rx='1.5' fill='%23E63946' opacity='.35'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

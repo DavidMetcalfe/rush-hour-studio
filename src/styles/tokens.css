@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surfaces */
+  --bg: light-dark(#f4f2ee, #0f131a);
+  --surface: light-dark(#ffffff, #171d27);
+  --surface-subtle: light-dark(#ece9e2, #1f2735);
+  --surface-hover: light-dark(#e3dfd6, #283244);
+
+  /* Ink */
+  --text: light-dark(#171a21, #f1f4f9);
+  --text-muted: light-dark(#525b6c, #9ba7bc);
+  --text-subtle: light-dark(#6c7587, #7a869b);
+
+  /* Borders */
+  --border: light-dark(#dad5cb, #2b3546);
+  --border-strong: light-dark(#bfb8aa, #3e4c63);
+
+  /* Brand & Accents */
+  --accent-red: #e63946;
+  --accent-red-strong: #c82333;
+  --accent-red-soft: light-dark(#fdebec, #3c1c21);
+  --focus-ring: light-dark(#1d63dc, #66a3ff);
+
+  /* Difficulty badges */
+  --diff-beginner-bg: light-dark(#e6f6ec, #143222);
+  --diff-beginner-fg: light-dark(#146c38, #6ee79c);
+  --diff-intermediate-bg: light-dark(#e8f1fd, #162845);
+  --diff-intermediate-fg: light-dark(#1650ab, #80b3ff);
+  --diff-advanced-bg: light-dark(#fff4e0, #3a2a12);
+  --diff-advanced-fg: light-dark(#9a5b00, #ffc96b);
+  --diff-expert-bg: light-dark(#fdebe7, #3d1d17);
+  --diff-expert-fg: light-dark(#b02c18, #ff9982);
+  --diff-grandmaster-bg: light-dark(#f2e9fc, #2e1945);
+  --diff-grandmaster-fg: light-dark(#6622aa, #d0a3ff);
+
+  /* Board */
+  --board-frame: light-dark(#2a303c, #0a0d12);
+  --board-frame-inner: light-dark(#3b4354, #1e2430);
+  --board-well: light-dark(#d8d3c9, #252c38);
+  --board-cell: light-dark(#ebe7df, #1b212c);
+  --board-coord: light-dark(#586070, #8a96ab);
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: light-dark(
+    0 1px 2px rgba(23, 26, 33, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.35)
+  );
+  --shadow-md: light-dark(
+    0 6px 20px rgba(23, 26, 33, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.45)
+  );
+  --shadow-lg: light-dark(
+    0 18px 45px rgba(23, 26, 33, 0.14),
+    0 20px 50px rgba(0, 0, 0, 0.6)
+  );
+
+  /* Typography */
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

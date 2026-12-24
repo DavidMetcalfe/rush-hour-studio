@@ -1,0 +1,380 @@
+/* Print Preview on Screen */
+.print-preview-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.print-sheet {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: var(--shadow-lg);
+  border-radius: 6px;
+  padding: 0.35in;
+  display: grid;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.print-sheet.paper-letter {
+  inline-size: 8.5in;
+  block-size: 11in;
+}
+
+.print-sheet.paper-a4 {
+  inline-size: 210mm;
+  block-size: 297mm;
+}
+
+/* Scale preview comfortably on laptop screens */
+@media screen {
+  .print-preview-scale-wrap {
+    inline-size: 100%;
+    overflow-x: auto;
+    padding-block-end: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .print-sheet {
+    transform-origin: top center;
+    zoom: 0.68;
+  }
+}
+
+@media screen and (max-width: 1180px) {
+  .print-sheet {
+    zoom: 0.56;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .print-sheet {
+    zoom: 0.38;
+  }
+}
+
+/* 4-up (2x2 large cards) */
+.print-sheet.layout-4up {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.22in;
+}
+
+/* 9-up (3x3 pocket tray cards: 2.5in x 3.5in!) */
+.print-sheet.layout-9up {
+  grid-template-columns: repeat(3, 2.5in);
+  grid-template-rows: repeat(3, 3.4in);
+  gap: 0.08in;
+  justify-content: center;
+  align-content: center;
+  padding: 0.25in;
+}
+
+.print-card {
+  position: relative;
+  border: 1.25px dashed #9ca3af;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  color: #111827;
+  box-sizing: border-box;
+  overflow: hidden;
+  min-block-size: 0;
+}
+
+.layout-9up .print-card {
+  border-radius: 6px;
+  padding: 8px;
+}
+
+/* Corner crop ticks for clean scissor/cutter alignment */
+.print-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.print-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.print-card-num {
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.layout-9up .print-card-num {
+  font-size: 0.92rem;
+}
+
+.print-card-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #4b5563;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.print-diff-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.print-diff-pill.beginner {
+  color: #146c38;
+  background: #e6f6ec;
+}
+.print-diff-pill.intermediate {
+  color: #1650ab;
+  background: #e8f1fd;
+}
+.print-diff-pill.advanced {
+  color: #9a5b00;
+  background: #fff4e0;
+}
+.print-diff-pill.expert {
+  color: #b02c18;
+  background: #fdebe7;
+}
+.print-diff-pill.grandmaster {
+  color: #6622aa;
+  background: #f2e9fc;
+}
+
+.ink-bw .print-diff-pill {
+  color: #111827 !important;
+  background: #ffffff !important;
+  border: 1.5px solid #111827 !important;
+}
+
+.print-board-wrap {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 6px;
+}
+
+.print-board-wrap svg {
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: 2.95in;
+  max-block-size: 2.95in;
+  display: block;
+}
+
+.layout-9up .print-board-wrap svg {
+  max-inline-size: 2.15in;
+  max-block-size: 2.15in;
+}
+
+.print-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-start: 6px;
+  border-block-start: 1px dashed #d1d5db;
+  flex-shrink: 0;
+}
+
+.print-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.print-moves-line {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.layout-9up .print-moves-line {
+  font-size: 0.68rem;
+}
+
+.print-pieces-line {
+  font-size: 0.65rem;
+  color: #4b5563;
+  font-family: var(--font-mono);
+  word-break: break-word;
+}
+
+.layout-9up .print-pieces-line {
+  font-size: 0.56rem;
+}
+
+.print-qr-box {
+  inline-size: 56px;
+  block-size: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-9up .print-qr-box {
+  inline-size: 46px;
+  block-size: 46px;
+}
+
+.print-qr-box svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+/* Duplex Back Card */
+.print-back-card {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.print-solution-list {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #111827;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-content: flex-start;
+  overflow: hidden;
+}
+
+.layout-9up .print-solution-list {
+  font-size: 0.56rem;
+  gap: 2px 3px;
+}
+
+.print-step-pill {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #f3f4f6;
+  border: 0.75px solid #d1d5db;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Solution Key Sheet */
+.print-key-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.print-key-heading {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111827;
+  border-block-end: 2px solid #111827;
+  padding-block-end: 6px;
+}
+
+.print-key-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.print-key-entry {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.print-sheet-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  align-self: flex-start;
+}
+
+/* Actual Printing Rules */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-header,
+  .print-controls,
+  .print-sheet-label,
+  .skip-link,
+  .toast-banner,
+  dialog,
+  .difficulty-bar,
+  .play-shell,
+  .maker-layout {
+    display: none !important;
+  }
+
+  .app-main {
+    max-inline-size: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-studio-layout {
+    display: block !important;
+  }
+
+  .print-preview-scale-wrap,
+  .print-preview-area {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-sheet {
+    zoom: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-sheet:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
