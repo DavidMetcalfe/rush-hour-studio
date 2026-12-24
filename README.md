@@ -4,6 +4,10 @@ A fast, modern digital companion and printable card studio for the classic **6×
 
 **[Live Demo](https://davidmetcalfe.github.io/rush-hour-studio/)**
 
+<kbd>
+  <img width="1286" height="788" alt="image" src="https://github.com/user-attachments/assets/c5226508-c95e-49ef-bcd1-e626bcc5ec82" />
+</kbd>
+
 ## Features
 
 - **Reverse-BFS Puzzle Engine (in a Web Worker):** Generates guaranteed-solvable puzzles from **Beginner (4–9 moves)** all the way up to **Grandmaster (30+ moves)** using a 36-bit split bitboard solver, cluster maximization, and redundant-car pruning — zero UI lag.
