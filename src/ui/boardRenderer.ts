@@ -108,12 +108,19 @@ function buildVehicleNode(
   );
 
   // Palette for top-down vehicle details
+  const isLightColor = !isBw && Boolean(def.isLight);
   const roofFill = isBw
     ? isRed
       ? 'rgba(255,255,255,0.16)'
       : 'rgba(255,255,255,0.65)'
-    : 'rgba(255,255,255,0.22)';
-  const cargoFill = isBw ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.18)';
+    : isLightColor
+      ? 'rgba(15,23,42,0.06)'
+      : 'rgba(255,255,255,0.22)';
+  const cargoFill = isBw
+    ? 'rgba(255,255,255,0.65)'
+    : isLightColor
+      ? 'rgba(15,23,42,0.05)'
+      : 'rgba(255,255,255,0.18)';
   const cargoStroke = isBw ? '#9ca3af' : 'rgba(0,0,0,0.14)';
   const cabSeam = isBw ? '#4b5563' : 'rgba(0,0,0,0.24)';
   const frontGlass = isBw
@@ -130,8 +137,11 @@ function buildVehicleNode(
     ? '#ffffff'
     : isRed
       ? '#fff59d'
-      : 'rgba(255,255,255,0.72)';
-  const headlightStroke = isBw && !isRed ? '#4b5563' : 'none';
+      : isLightColor
+        ? '#ffffff'
+        : 'rgba(255,255,255,0.72)';
+  const headlightStroke =
+    isBw && !isRed ? '#4b5563' : isLightColor ? 'rgba(15,23,42,0.35)' : 'none';
 
   // Full top-down vehicle details in BOTH color and B&W grayscale modes
   if (car.length === 2) {

@@ -335,7 +335,13 @@ export function createMakerView(ctx: MakerViewContext): {
 
   return {
     element: root,
-    refreshSettings: () => renderBoard(),
-    onActivated: () => renderBoard(),
+    refreshSettings: () => {
+      renderPalette();
+      renderBoard();
+    },
+    onActivated: () => {
+      renderPalette();
+      renderBoard();
+    },
   };
 }

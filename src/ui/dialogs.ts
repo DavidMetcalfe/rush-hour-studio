@@ -3,7 +3,11 @@ import {
   INVENTORY_PRESETS,
   VEHICLES,
 } from '../engine/pieces.ts';
-import type { InventoryConfig, SolvedRecord } from '../engine/types.ts';
+import type {
+  InventoryConfig,
+  SolvedRecord,
+  VehicleEdition,
+} from '../engine/types.ts';
 import { DIFFICULTY_LABELS } from '../engine/types.ts';
 import type { ThemePreference } from '../state/storage.ts';
 import {
@@ -35,6 +39,8 @@ function attachClosedByFallback(dialog: HTMLDialogElement): void {
 export interface SettingsDialogCallbacks {
   getInventory: () => InventoryConfig;
   setInventory: (inv: InventoryConfig) => void;
+  getEdition: () => VehicleEdition;
+  setEdition: (edition: VehicleEdition) => void;
   getShowCoordinates: () => boolean;
   setShowCoordinates: (show: boolean) => void;
   getNextCardNumber: () => number;
@@ -54,6 +60,7 @@ export function createSettingsDialog(cb: SettingsDialogCallbacks): {
 
   const renderContent = () => {
     const inv = cb.getInventory();
+    const edition = cb.getEdition();
     const enabled = new Set(inv.enabledIds);
     const theme = loadThemePreference();
     const sysTheme = getResolvedSystemTheme();
@@ -80,6 +87,20 @@ export function createSettingsDialog(cb: SettingsDialogCallbacks): {
             <label class="theme-radio-label">
               <input type="radio" name="theme-pref" value="dark" ${theme === 'dark' ? 'checked' : ''} />
               Dark
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="theme-fieldset">
+          <legend>Vehicle Color Set</legend>
+          <div class="theme-radios" style="grid-template-columns:repeat(2,1fr);">
+            <label class="theme-radio-label">
+              <input type="radio" name="edition-pref" value="modern" ${edition === 'modern' ? 'checked' : ''} />
+              Modern (Silver &amp; White)
+            </label>
+            <label class="theme-radio-label">
+              <input type="radio" name="edition-pref" value="vintage" ${edition === 'vintage' ? 'checked' : ''} />
+              Vintage (Black &amp; Tan)
             </label>
           </div>
         </fieldset>
@@ -168,6 +189,17 @@ export function createSettingsDialog(cb: SettingsDialogCallbacks): {
     dialog.querySelectorAll<HTMLInputElement>('input[name="theme-pref"]').forEach((radio) => {
       radio.addEventListener('change', () => {
         applyThemePreference(radio.value as ThemePreference);
+      });
+    });
+
+    dialog.querySelectorAll<HTMLInputElement>('input[name="edition-pref"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const nextEd = radio.value as VehicleEdition;
+        cb.setEdition(nextEd);
+        cb.onNotify(
+          `Switched to ${nextEd === 'modern' ? 'Modern (Silver & White)' : 'Vintage (Black & Tan)'} set`,
+        );
+        renderContent();
       });
     });
 

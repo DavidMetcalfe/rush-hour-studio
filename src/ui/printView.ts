@@ -95,6 +95,7 @@ function applyDynamicPageStyle(paper: PaperSize): void {
 export function createPrintView(ctx: PrintViewContext): {
   element: HTMLElement;
   refreshQueue: () => void;
+  refreshSettings: () => void;
   onActivated: () => void;
 } {
   const root = document.createElement('section');
@@ -520,6 +521,9 @@ export function createPrintView(ctx: PrintViewContext): {
     refreshQueue: () => {
       renderQueueList();
       if (sourceMode === 'queue') renderPreview();
+    },
+    refreshSettings: () => {
+      if (getActiveCards().length > 0) renderPreview();
     },
     onActivated: () => {
       renderQueueList();

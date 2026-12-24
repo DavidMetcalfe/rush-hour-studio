@@ -16,6 +16,8 @@ export type VehicleId =
   | 'Q'
   | 'R';
 
+export type VehicleEdition = 'modern' | 'vintage';
+
 export interface VehicleDef {
   id: VehicleId;
   name: string;
@@ -27,6 +29,7 @@ export interface VehicleDef {
   textColor: string;
   bwFill: string;
   isRed?: boolean;
+  isLight?: boolean;
 }
 
 export interface Car {

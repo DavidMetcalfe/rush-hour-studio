@@ -1,8 +1,15 @@
 import { createDefaultInventory } from '../engine/pieces.ts';
-import type { InventoryConfig, Puzzle, SolvedRecord, VehicleId } from '../engine/types.ts';
+import type {
+  InventoryConfig,
+  Puzzle,
+  SolvedRecord,
+  VehicleEdition,
+  VehicleId,
+} from '../engine/types.ts';
 
 const KEYS = {
   inventory: 'rhs:inventory',
+  edition: 'rhs:edition',
   nextCardNumber: 'rhs:nextCardNumber',
   solvedHistory: 'rhs:solvedHistory',
   printQueue: 'rhs:printQueue',
@@ -66,6 +73,15 @@ export function loadInventory(): InventoryConfig {
 
 export function saveInventory(inv: InventoryConfig): void {
   safeSet(KEYS.inventory, JSON.stringify(inv));
+}
+
+export function loadVehicleEdition(): VehicleEdition {
+  const raw = safeGet(KEYS.edition);
+  return raw === 'vintage' ? 'vintage' : 'modern';
+}
+
+export function saveVehicleEdition(edition: VehicleEdition): void {
+  safeSet(KEYS.edition, edition);
 }
 
 export function loadNextCardNumber(): number {

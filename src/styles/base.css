@@ -41,6 +41,8 @@ select {
 
 button {
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 :where(a:any-link, button, input, select, [tabindex]):focus-visible {
@@ -179,6 +181,45 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.edition-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 30px;
+  padding: 4px 10px 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.edition-pill:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.edition-dots {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.edition-dot {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.35);
+}
+
+.edition-dot + .edition-dot {
+  margin-inline-start: -3px;
 }
 
 /* Main */

@@ -4,6 +4,7 @@ import './styles/components.css';
 import './styles/print.css';
 
 import { decodePuzzle } from './engine/codec.ts';
+import { getActiveEdition, setActiveEdition } from './engine/pieces.ts';
 import { solve } from './engine/solver.ts';
 import type { InventoryConfig, Puzzle, SolvedRecord } from './engine/types.ts';
 import {
@@ -14,12 +15,14 @@ import {
   loadPrintQueue,
   loadShowCoordinates,
   loadSolvedHistory,
+  loadVehicleEdition,
   saveCurrentPuzzleCode,
   saveInventory,
   saveNextCardNumber,
   savePrintQueue,
   saveShowCoordinates,
   saveSolvedHistory,
+  saveVehicleEdition,
 } from './state/storage.ts';
 import { createHistoryDialog, createSettingsDialog } from './ui/dialogs.ts';
 import { createMakerView } from './ui/makerView.ts';
@@ -29,6 +32,7 @@ import { createPrintView } from './ui/printView.ts';
 type TabId = 'play' | 'print' | 'maker';
 
 let inventory: InventoryConfig = loadInventory();
+setActiveEdition(loadVehicleEdition());
 let nextCardNumber = loadNextCardNumber();
 let solvedHistory: SolvedRecord[] = loadSolvedHistory();
 let printQueue: Puzzle[] = loadPrintQueue();
@@ -61,6 +65,13 @@ app.innerHTML = `
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="edition-pill" id="edition-indicator-btn" title="Switch between Modern and Vintage vehicle colors">
+            <span class="edition-dots" aria-hidden="true">
+              <span class="edition-dot" id="edition-dot-1"></span>
+              <span class="edition-dot" id="edition-dot-2"></span>
+            </span>
+            <span id="edition-indicator-label">Modern Set</span>
+          </button>
           <button type="button" class="btn btn-sm btn-subtle" id="open-history-btn">History</button>
           <button type="button" class="btn btn-sm" id="open-settings-btn">Box &amp; Settings</button>
         </div>
@@ -75,8 +86,23 @@ app.innerHTML = `
 
 const mainEl = document.getElementById('main-content')!;
 const queueBadge = document.getElementById('header-queue-badge')!;
+const editionBtn = document.getElementById('edition-indicator-btn')!;
+const editionLabel = document.getElementById('edition-indicator-label')!;
+const editionDot1 = document.getElementById('edition-dot-1')!;
+const editionDot2 = document.getElementById('edition-dot-2')!;
 const toastEl = document.getElementById('toast-banner')!;
 let toastTimer: number | null = null;
+
+const syncEditionIndicator = () => {
+  const isVintage = getActiveEdition() === 'vintage';
+  editionLabel.textContent = isVintage ? 'Vintage Set' : 'Modern Set';
+  editionDot1.style.background = isVintage ? '#262A34' : '#B0BECE';
+  editionDot2.style.background = isVintage ? '#D8C19E' : '#F4F3EE';
+  editionBtn.setAttribute(
+    'aria-label',
+    `Vehicle color set: ${isVintage ? 'Vintage' : 'Modern'}. Open Box and Settings to switch between Modern and Vintage.`,
+  );
+};
 
 const notify = (msg: string) => {
   toastEl.textContent = msg;
@@ -212,12 +238,22 @@ const settingsDialog = createSettingsDialog({
     inventory = inv;
     saveInventory(inv);
   },
+  getEdition: () => getActiveEdition(),
+  setEdition: (edition) => {
+    setActiveEdition(edition);
+    saveVehicleEdition(edition);
+    syncEditionIndicator();
+    playView.refreshSettings();
+    makerView.refreshSettings();
+    printView.refreshSettings();
+  },
   getShowCoordinates: () => showCoordinates,
   setShowCoordinates: (show) => {
     showCoordinates = show;
     saveShowCoordinates(show);
     playView.refreshSettings();
     makerView.refreshSettings();
+    printView.refreshSettings();
   },
   getNextCardNumber: () => nextCardNumber,
   setNextCardNumber: (n) => {
@@ -261,6 +297,7 @@ navTabs.forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab as TabId));
 });
 
+editionBtn.addEventListener('click', () => settingsDialog.open());
 document.getElementById('open-settings-btn')!.addEventListener('click', () => settingsDialog.open());
 document.getElementById('open-history-btn')!.addEventListener('click', () => historyDialog.open());
 
@@ -285,6 +322,7 @@ window.addEventListener('hashchange', () => {
   if (loadFromHash()) switchTab('play');
 });
 
+syncEditionIndicator();
 syncQueueBadge();
 switchTab('play');
 

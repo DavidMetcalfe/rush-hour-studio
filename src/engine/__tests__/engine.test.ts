@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { computeFingerprint, decodePuzzle, encodePuzzle } from '../codec.ts';
 import { generatePuzzle } from '../generator.ts';
-import { createDefaultInventory } from '../pieces.ts';
+import {
+  createDefaultInventory,
+  getActiveEdition,
+  setActiveEdition,
+  VEHICLES,
+} from '../pieces.ts';
 import { applyMove, formatMoveHuman, formatMoveNotation, GOAL_COL, solve, validateCars } from '../solver.ts';
 import type { Car } from '../types.ts';
 import { DIFFICULTY_RANGES } from '../types.ts';
@@ -188,6 +193,25 @@ describe('generator', () => {
     expect(formatMoveHuman({ carIndex: 1, id: 'O', dir: 'D', dist: 2 })).toBe(
       'Slide Yellow Truck down 2 spaces',
     );
+  });
+
+  it('supports Modern (default) and Vintage vehicle color sets', () => {
+    expect(getActiveEdition()).toBe('modern');
+    expect(VEHICLES.G.fullLabel).toBe('SILVER');
+    expect(VEHICLES.G.shortLabel).toBe('SLV');
+    expect(VEHICLES.H.fullLabel).toBe('WHITE');
+    expect(VEHICLES.H.shortLabel).toBe('WHT');
+
+    setActiveEdition('vintage');
+    expect(getActiveEdition()).toBe('vintage');
+    expect(VEHICLES.G.fullLabel).toBe('BLACK');
+    expect(VEHICLES.G.shortLabel).toBe('BLK');
+    expect(VEHICLES.H.fullLabel).toBe('TAN');
+    expect(VEHICLES.H.shortLabel).toBe('TAN');
+
+    setActiveEdition('modern');
+    expect(VEHICLES.G.fullLabel).toBe('SILVER');
+    expect(VEHICLES.H.fullLabel).toBe('WHITE');
   });
 
   it('respects 0 trucks and disabled lost pieces', () => {

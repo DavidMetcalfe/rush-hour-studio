@@ -571,7 +571,16 @@ export function createPlayView(ctx: PlayViewContext): {
     loadPuzzle,
     loadCode,
     generateNew,
-    refreshSettings: () => renderBoard(),
-    onActivated: () => renderBoard(),
+    refreshSettings: () => {
+      if (hintMove && hintText) {
+        if (hintText.startsWith('Step ')) {
+          hintText = `Step ${solutionStep + 1}: ${formatMoveHuman(hintMove)}`;
+        } else {
+          hintText = formatMoveHuman(hintMove);
+        }
+      }
+      renderAll();
+    },
+    onActivated: () => renderAll(),
   };
 }
